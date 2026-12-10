@@ -10,7 +10,7 @@ Player is always designated as the defender in an advantageous position, regardl
 
 ## Requirement
 
-Require [memreader Plus 0.15.2](https://steamcommunity.com/sharedfiles/filedetails/?id=3811098873)
+Require [memreader Plus](https://steamcommunity.com/sharedfiles/filedetails/?id=3811098873)
 
 ## Build
 
