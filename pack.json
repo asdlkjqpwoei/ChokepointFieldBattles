@@ -1,0 +1,47 @@
+{
+  "file": "chokepoint_field_battles.pack",
+  "container_timestamp": 1796860800,
+  "dependencies": [
+    "memreader_plus.pack"
+  ],
+  "db_tables": {
+    "db/battle_catchment_override_groups_tables/!chokepoint_field_battles": {
+      "version": 2,
+      "guid": "2faef0b0-bfd6-5c24-b5bf-a362be9397cc",
+      "columns": {
+        "group": "StringU8",
+        "battle_type_override": "OptionalStringU8",
+        "battle_type_requested": "OptionalStringU8"
+      }
+    },
+    "db/battle_catchment_override_group_battles_tables/!chokepoint_field_battles": {
+      "version": 3,
+      "guid": "c06e2f06-e5d4-5f1a-bcdf-7488f660a9ce",
+      "columns": {
+        "battle_map_location": "StringU8",
+        "group": "StringU8",
+        "catchment_name": "OptionalStringU8",
+        "tile_upgrades": "OptionalStringU8"
+      }
+    },
+    "db/battle_catchment_override_battle_mappings_tables/!chokepoint_field_battles": {
+      "version": 2,
+      "guid": "65f7ed95-6669-5409-9f15-c2b3f335ad7c",
+      "columns": {
+        "area": "StringU8",
+        "attacker": "StringU8",
+        "battle_group": "StringU8",
+        "battle_type": "StringU8",
+        "battle_path": "StringU8",
+        "defender": "StringU8",
+        "required_tile_upgrades": "OptionalStringU8"
+      }
+    }
+  },
+  "debug_dependencies": [
+    {
+      "file": "memreader_plus.pack",
+      "workshop_id": "3811098873"
+    }
+  ]
+}

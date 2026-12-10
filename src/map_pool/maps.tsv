@@ -1,0 +1,40 @@
+battle	name_zh	battle_map_location	catchment_name	tile_upgrades
+wh2_main_chokepoint_lzd_lustria_river_b	阿马逊平原 – 露丝契亚河	terrain/battles/chokepoint_lzd_lustria_river_b/		
+land_of_the_dead_01_11	哀叹裂隙 – 亡者之地	terrain/battles/land_of_the_dead_01/	catchment_11	devastation_nagash
+wh3_dlc21_emp_grasslands_01_07	奥斯特马克哨站 - 帝国草原	terrain/battles/wh3_dlc21_macro_emp_grasslands_01/	catchment_07	
+wh3_nor_river_01_01	冰冻河 – 诺斯卡河网	terrain/battles/wh3_main_macro_nor_river_01/	catchment_01	
+wh3_kislev_plains_01_08	冰息桥 – 基斯里夫平原	terrain/battles/wh3_main_macro_ksl_plains_01/	catchment_08	
+wh3_nor_river_01_03	冰岩峡谷 – 诺斯卡河网	terrain/battles/wh3_main_macro_nor_river_01/	catchment_03	
+wh3_devastation_craters_01_26	步入未知毁灭 – 陨石坑	terrain/battles/devastation_craters_01/	catchment_26	devastation_crater
+wh3_dlc21_badlands_wastelands_01_10	断崖 – 恶地荒原	terrain/battles/wh3_dlc21_macro_badlands_wastelands_01/	catchment_10	
+devastation_quake_03_01	沸石渡口 – 地震	terrain/battles/devastation_quake_03/	catchment_01	devastation_chasm
+wh2_main_chokepoint_ult_plains_river	芬努瓦泛洪区 – 奥苏安河	terrain/battles/chokepoint_ult_plains_river/		
+wh2_main_chokepoint_ult_grassland_river	风波河 – 奥苏安河	terrain/battles/chokepoint_ult_grassland_river/		
+wh3_main_brt_forest_01_08	附魔河口 - 巴托尼亚森林	terrain/battles/wh3_dlc21_macro_brt_forest_01/	catchment_08	
+wh3_dlc20_brt_hills_01_08	高峰隘口 - 巴托尼亚丘陵	terrain/battles/wh3_dlc20_macro_brt_hills_01/	catchment_08	
+wh2_main_chokepoint_southland_chasm	黑暗之心 – 南地峡谷	terrain/battles/chokepoint_southland_chasm/		
+wh2_main_chokepoint_def_chasm	黑脊峡谷 – 纳迦罗斯峡谷	terrain/battles/chokepoint_def_chasm/		
+wh3_dar_river_01_04	黑口隘口 – 黑暗之地河流	terrain/battles/wh3_main_macro_dar_river_01/	catchment_04	
+wh2_main_chokepoint_def_grassland_river	黑色涝地 – 纳迦罗斯河	terrain/battles/chokepoint_def_grassland_river/		
+chs_wastes_coast_a_07	红河 – 混沌海岸	terrain/battles/chs_wastes_coast_a/	catchment_07	
+wh2_main_chokepoint_southland_mountain_pass	荒芜隘口 – 南地山脉	terrain/battles/chokepoint_southland_mountain_pass/		
+wh3_dar_river_01_03	灰色河床 – 黑暗之地河流	terrain/battles/wh3_main_macro_dar_river_01/	catchment_03	
+wh2_main_chokepoint_southland_mountain_pass_lzd	焦旱隘口 – 南地山脉	terrain/battles/chokepoint_southland_mountain_pass_climate_lzd/		
+qb_wh2_dlc09_ash_river	烬流河 – 神器任务战斗	terrain/battles/qb_dlc09_ash_river/		
+wh2_main_chokepoint_lzd_river_a	魁伟扎河 – 露丝契亚河	terrain/battles/chokepoint_lzd_river_a/		
+wh2_main_chokepoint_southland_river_b	林波普河 – 南地河	terrain/battles/chokepoint_southland_river_b/		
+wh3_dlc23_dar_infield_a_08	露天矿脉 – 扎尔平原	terrain/battles/dar_infield_a/	catchment_08	
+wh2_main_chokepoint_southland_river	绿河 – 南地河	terrain/battles/chokepoint_southland_river/		
+wh3_dlc21_emp_grasslands_01_08	瑞克领路口 - 帝国草原	terrain/battles/wh3_dlc21_macro_emp_grasslands_01/	catchment_08	
+wh3_dlc23_dar_infield_a_07	深层矿井 – 扎尔平原	terrain/battles/dar_infield_a/	catchment_07	
+wh2_main_chokepoint_lzd_lustria_mountain_pass	神鹰峡谷 – 露丝契亚山脉	terrain/battles/chokepoint_lzd_lustria_mountain_pass/		
+qb_wh2_fallen_gates	失陷之门 – 神器任务战斗	terrain/battles/qb_wh2_fallen_gates/	catchment_04	
+wh3_kislev_river_01_02	霜寒十字 – 基斯里夫河	terrain/battles/wh3_main_macro_ksl_river_01/	catchment_02	
+wh2_main_chokepoint_def_chasm_b	铁刺峡谷 – 纳迦罗斯峡谷	terrain/battles/chokepoint_def_chasm_b/		
+wh2_main_chokepoint_lzd_lustria_mountain_pass_stl	秃鹰峡谷 – 露丝契亚山脉	terrain/battles/chokepoint_lzd_lustria_mountain_pass_climate_stl/		
+qb_wh2_dlc16_sisters_naggaroth_chokepoint	巫女林河流 – 神器任务战斗	terrain/battles/qb_wh2_dlc16_sisters_naggaroth/	catchment_04	
+wh2_main_chokepoint_ult_forest_river	星点河 – 奥苏安河	terrain/battles/chokepoint_ult_forest_river/		
+wh3_dlc21_badlands_wastelands_01_09	血河 – 恶地荒原	terrain/battles/wh3_dlc21_macro_badlands_wastelands_01/	catchment_09	
+wh3_kho_realm_of_chaos_01_16	血涌河 – 恐虐魔域	terrain/battles/wh3_main_macro_kho_realm_01/	catchment_16	
+devastation_quake_02_03	炎触之桥 – 地震	terrain/battles/devastation_quake_02/	catchment_03	devastation_chasm
+devastation_volcano_01_04	焰河渡口 – 火山	terrain/battles/devastation_volcano_01/	catchment_04	devastation_fire

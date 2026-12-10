@@ -1,0 +1,12 @@
+# Normalize text in Git and check it out as Windows CRLF.
+* text=auto eol=crlf
+*.lua text eol=crlf
+*.rpfm_reserved text eol=crlf
+*.twui.xml text eol=crlf
+*.pack binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.exe binary
+*.dll binary
+*.bin binary

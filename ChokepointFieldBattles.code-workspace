@@ -1,0 +1,127 @@
+{
+  "folders": [
+    {
+      "name": "ChokepointFieldBattles",
+      "path": "."
+    },
+    {
+      "name": "Virtual TW Source Files",
+      "uri": "totalwar:/"
+    }
+  ],
+  "settings": {
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": false,
+    "files.exclude": {
+      "**/__pycache__": true
+    },
+    "totalwar.game": "warhammer_3",
+    "totalwar.hotReload": false,
+    "Lua.runtime.version": "Lua 5.1",
+    "Lua.workspace.library": [
+      "${env:APPDATA}/Code/User/globalStorage/fietspompje.total-war-modding-tools/lua-api/warhammer_3"
+    ],
+    "Lua.workspace.checkThirdParty": false,
+    "Lua.diagnostics.disable": [
+      "lowercase-global"
+    ],
+    "[lua]": {
+      "editor.insertSpaces": false,
+      "editor.detectIndentation": false,
+      "editor.tabSize": 4
+    },
+    "files.eol": "\r\n",
+    "files.encoding": "utf8"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode.cmake-tools",
+      "sumneko.lua",
+      "fietspompje.total-war-modding-tools"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "WH3 Configure",
+        "type": "process",
+        "command": "cmake",
+        "args": [
+          "--preset",
+          "local"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:ChokepointFieldBattles}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "WH3 Check",
+        "type": "process",
+        "command": "cmake",
+        "args": [
+          "--build",
+          "--preset",
+          "check"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:ChokepointFieldBattles}"
+        },
+        "problemMatcher": [],
+        "dependsOn": "WH3 Configure"
+      },
+      {
+        "label": "WH3 Package",
+        "type": "process",
+        "command": "cmake",
+        "args": [
+          "--build",
+          "--preset",
+          "local"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:ChokepointFieldBattles}"
+        },
+        "problemMatcher": [],
+        "dependsOn": "WH3 Configure",
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "WH3 Prepare Debug",
+        "type": "process",
+        "command": "cmake",
+        "args": [
+          "--build",
+          "--preset",
+          "local",
+          "--target",
+          "prepare_tw_lua"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder:ChokepointFieldBattles}"
+        },
+        "dependsOn": "WH3 Configure",
+        "problemMatcher": []
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "TW Lua Debug (Project Pack)",
+        "type": "totalwar-lua",
+        "request": "launch",
+        "executable": "${env:WH3_GAME_DIR}/Warhammer3.exe",
+        "sourceFilesPath": "${workspaceFolder:ChokepointFieldBattles}/src",
+        "modListFile": "ChokepointFieldBattles.tw-lua-mods.txt",
+        "preLaunchTask": "WH3 Prepare Debug",
+        "installDebuggerMod": true
+      }
+    ]
+  }
+}

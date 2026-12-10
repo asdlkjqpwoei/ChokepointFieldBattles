@@ -1,0 +1,229 @@
+{
+  "fallback": "wh3_nor_river_01_01",
+  "geography": [
+    {
+      "area_pattern": "quest_fallen_gates",
+      "pool": "fallen_gates",
+      "maps": [
+        "qb_wh2_fallen_gates"
+      ]
+    },
+    {
+      "area_pattern": "quest_(caverns_of_the_great_bat|gouger_gully|isle_of_the_crimson_skull|mortuary_of_tzulaqua|mosquito_swamps)|wh2_lzd_tutorial_battle|wh2_macro_lustria_coast|wh2_main_lzd_river_chokepoint",
+      "pool": "lustria_rivers",
+      "maps": [
+        "wh2_main_chokepoint_lzd_lustria_river_b",
+        "wh2_main_chokepoint_lzd_river_a"
+      ]
+    },
+    {
+      "area_pattern": "wh2_main_lzd_lustria_mountain_pass(_climate_stl)?_chokepoint",
+      "pool": "lustria_mountains",
+      "maps": [
+        "wh2_main_chokepoint_lzd_lustria_mountain_pass",
+        "wh2_main_chokepoint_lzd_lustria_mountain_pass_stl"
+      ]
+    },
+    {
+      "area_pattern": "wh2_macro_southlands_(coast|grassland)|wh2_main_southland_river_chokepoint|quest_warp_shard_caverns",
+      "pool": "southlands_rivers",
+      "maps": [
+        "wh2_main_chokepoint_southland_river",
+        "wh2_main_chokepoint_southland_river_b"
+      ]
+    },
+    {
+      "area_pattern": "wh2_macro_southlands_desert",
+      "pool": "southlands_desert",
+      "maps": [
+        "qb_wh2_dlc09_ash_river",
+        "wh2_main_chokepoint_southland_mountain_pass"
+      ]
+    },
+    {
+      "area_pattern": "wh2_main_southland_mountain_pass(_climate_lzd)?_chokepoint",
+      "pool": "southlands_mountains",
+      "maps": [
+        "wh2_main_chokepoint_southland_mountain_pass",
+        "wh2_main_chokepoint_southland_mountain_pass_lzd"
+      ]
+    },
+    {
+      "area_pattern": "wh2_main_southland_chasm_chokepoint",
+      "pool": "southlands_chasm",
+      "maps": [
+        "wh2_main_chokepoint_southland_chasm"
+      ]
+    },
+    {
+      "area_pattern": "wh2_macro_lustria_and_southlands_mountains",
+      "pool": "tropical_mountains",
+      "maps": [
+        "wh2_main_chokepoint_lzd_lustria_mountain_pass",
+        "wh2_main_chokepoint_lzd_lustria_mountain_pass_stl",
+        "wh2_main_chokepoint_southland_mountain_pass_lzd"
+      ]
+    },
+    {
+      "area_pattern": "wh2_macro_lustria_and_southlands_(jungle|plains|swamps)",
+      "pool": "tropical_rivers",
+      "maps": [
+        "wh2_main_chokepoint_lzd_lustria_river_b",
+        "wh2_main_chokepoint_lzd_river_a",
+        "wh2_main_chokepoint_southland_river",
+        "wh2_main_chokepoint_southland_river_b"
+      ]
+    },
+    {
+      "area_pattern": "wh2_(macro_naggarond_mountains|naggarond_mountain_chokepoint)",
+      "pool": "naggaroth_chasms",
+      "maps": [
+        "wh2_main_chokepoint_def_chasm",
+        "wh2_main_chokepoint_def_chasm_b"
+      ]
+    },
+    {
+      "area_pattern": "wh2_macro_naggarond_(bleak_forest|forest|petrified_forest)",
+      "pool": "naggaroth_forests",
+      "maps": [
+        "wh2_main_chokepoint_def_grassland_river",
+        "qb_wh2_dlc16_sisters_naggaroth_chokepoint"
+      ]
+    },
+    {
+      "area_pattern": "quest_(altar_of_ultimate_darkness|arnheim)|wh2_macro_naggarond_(?!mountains|bleak_forest|forest|petrified_forest).*|wh2_naggarond_grassland_chokepoint",
+      "pool": "naggaroth_river",
+      "maps": [
+        "wh2_main_chokepoint_def_grassland_river"
+      ]
+    },
+    {
+      "area_pattern": "wh2_(macro_ulthuan_(plains|coast|mountains|hef_tutorial_battle)|ulthuan_(mountain|plains)_chokepoint|macro_shrine_of_khaine)|quest_tower_of_hoeth",
+      "pool": "ulthuan_plains",
+      "maps": [
+        "wh2_main_chokepoint_ult_plains_river"
+      ]
+    },
+    {
+      "area_pattern": "wh2_(macro_ulthuan_forest|ulthuan_forest_chokepoint)|quest_vauls_anvil",
+      "pool": "ulthuan_forest",
+      "maps": [
+        "wh2_main_chokepoint_ult_forest_river"
+      ]
+    },
+    {
+      "area_pattern": "wh2_(macro_ulthuan_grassland|ulthuan_grassland_chokepoint)",
+      "pool": "ulthuan_grassland",
+      "maps": [
+        "wh2_main_chokepoint_ult_grassland_river"
+      ]
+    },
+    {
+      "area_pattern": "wh3_main_macro_brt_forest(_chokepoint)?",
+      "pool": "bretonnia_forest",
+      "maps": [
+        "wh3_main_brt_forest_01_08"
+      ]
+    },
+    {
+      "area_pattern": "wh3_main_macro_brt_(coast|grasslands)|wh3_dlc20_macro_brt_hills_chokepoint",
+      "pool": "bretonnia_hills",
+      "maps": [
+        "wh3_dlc20_brt_hills_01_08"
+      ]
+    },
+    {
+      "area_pattern": "wh3_main_macro_emp_(grasslands|forest|coast)(_(chokepoint))?|wh3_main_macro_old_world_mountain_emp_chokepoint|wh2_main_sylvania_river_chokepoint|wh3_main_macro_vmp_(forest|grasslands)(_chokepoint)?",
+      "pool": "empire",
+      "maps": [
+        "wh3_dlc21_emp_grasslands_01_07",
+        "wh3_dlc21_emp_grasslands_01_08"
+      ]
+    },
+    {
+      "area_pattern": "wh3_(black_fire_pass|main_macro_badlands_.+)|wh2_main_badlands_mountain_chokepoint",
+      "pool": "badlands",
+      "maps": [
+        "wh3_dlc21_badlands_wastelands_01_09",
+        "wh3_dlc21_badlands_wastelands_01_10"
+      ]
+    },
+    {
+      "area_pattern": "wh3_main_macro_ksl_macro_plains",
+      "pool": "kislev_plains",
+      "maps": [
+        "wh3_kislev_plains_01_08"
+      ]
+    },
+    {
+      "area_pattern": "wh3_main_macro_ksl_(river|plains_chokepoint|macro_troll_country|troll_country_chokepoint)",
+      "pool": "kislev_river",
+      "maps": [
+        "wh3_kislev_river_01_02"
+      ]
+    },
+    {
+      "area_pattern": "wh2_(norsca_mountain_chokepoint|macro_norsca_hills)|wh3_main_macro_(nor_mountains|ksl_(macro_mountains|mountains_chokepoint))",
+      "pool": "icy_gorge",
+      "maps": [
+        "wh3_nor_river_01_03"
+      ]
+    },
+    {
+      "area_pattern": "wh2_macro_norsca_(?!hills).*|wh2_dlc11_macro_coast_skjold|wh3_main_macro_(nor_(?!mountains).*|island_snow)|wh3_main_quest_ksl_(the_frozen_falls|temple_of_ursun)",
+      "pool": "norsca_river",
+      "maps": [
+        "wh3_nor_river_01_01",
+        "wh3_nor_river_01_03"
+      ]
+    },
+    {
+      "area_pattern": "wh3_dlc25_macro_chs_wastes_coast(_chokepoint)?",
+      "pool": "chaos_coast",
+      "maps": [
+        "chs_wastes_coast_a_07"
+      ]
+    },
+    {
+      "area_pattern": "wh3_main_macro_dar_(river_chokepoint|mountains(_chokepoint)?)",
+      "pool": "darklands_river",
+      "maps": [
+        "wh3_dar_river_01_03",
+        "wh3_dar_river_01_04"
+      ]
+    },
+    {
+      "area_pattern": "wh3_dlc23_macro_zharr_plains(_chokepoint)?|wh3_main_macro_dar_plains",
+      "pool": "zharr",
+      "maps": [
+        "wh3_dlc23_dar_infield_a_07",
+        "wh3_dlc23_dar_infield_a_08"
+      ]
+    },
+    {
+      "area_pattern": "wh3_main_macro_kho_realm(_chokepoint)?|wh3_main_quest_kho_brazen_altar",
+      "pool": "khorne",
+      "maps": [
+        "wh3_kho_realm_of_chaos_01_16"
+      ]
+    }
+  ],
+  "tile_upgrades": {
+    "devastation_chasm": [
+      "devastation_quake_02_03",
+      "devastation_quake_03_01"
+    ],
+    "devastation_crater": [
+      "wh3_devastation_craters_01_26"
+    ],
+    "devastation_fire": [
+      "devastation_volcano_01_04"
+    ],
+    "devastation_nagash": [
+      "land_of_the_dead_01_11"
+    ],
+    "creep:battle_corruption_khorne": [
+      "wh3_kho_realm_of_chaos_01_16"
+    ]
+  }
+}

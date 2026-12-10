@@ -1,0 +1,21 @@
+{
+  "runtime.version": "Lua 5.1",
+  "diagnostics.globals": [
+    "bm",
+    "cm",
+    "common",
+    "core",
+    "empire_battle",
+    "out",
+    "ModLog",
+    "__game_mode"
+  ],
+  "workspace.ignoreDir": [
+    "build",
+    "out",
+    "dist",
+    "tools",
+    "native/vendor",
+    "tests/fixtures"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "local",
+      "binaryDir": "${sourceDir}/build/local"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "local",
+      "configurePreset": "local",
+      "targets": [
+        "pack"
+      ]
+    },
+    {
+      "name": "check",
+      "configurePreset": "local",
+      "targets": [
+        "check"
+      ]
+    }
+  ]
+}
