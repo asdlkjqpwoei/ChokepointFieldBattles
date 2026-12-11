@@ -1,5 +1,5 @@
 {
-  "fallback": "wh3_nor_river_01_01",
+  "fallback": "wh2_main_chokepoint_southland_chasm",
   "geography": [
     {
       "area_pattern": "quest_fallen_gates",
