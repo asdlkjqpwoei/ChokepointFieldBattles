@@ -31,6 +31,8 @@
       "editor.tabSize": 4
     },
     "files.eol": "\r\n",
+    "files.trimTrailingWhitespace": false,
+    "files.insertFinalNewline": true,
     "files.encoding": "utf8"
   },
   "extensions": {

@@ -1,16 +1,16 @@
-local in_map_pool = require("script/chokepoint_field_battles/map_locations")
-local name = "chokepoint_field_battles"
-local eligible_types = {land_normal = true, land_bridge = true, settlement_unfortified = true}
-local land = 0
-local bridge = 2
-local unfortified = 9
+local InMapPool = require("script/chokepoint_field_battles/map_locations")
+local Name = "chokepoint_field_battles"
+local EligibleTypes = {land_normal = true, land_bridge = true, settlement_unfortified = true}
+local Land = 0
+local Bridge = 2
+local Unfortified = 9
 
 -- The terrain loader runs before the battle Lua state, including on worker
 -- threads. Its new map instance stores authored zones in attack/defend order.
 -- Our two-alliance setup with defender and timeout winner both 0 needs those
 -- descriptors in the opposite order so the same boundaries reach the preview,
 -- deployment, and camera. The campaign army indices stay in their native order.
-local deployment_geometry = [[
+local DeploymentGeometry = [[
     pushfq
     cmp dword ptr [r13+0x04], 2
     jne done
@@ -63,157 +63,173 @@ done:
     popfq
 ]]
 
-local function initialise()
-	if cm:is_multiplayer() then return end
-
-	local mr = _G.memreader_plus
-	if not mr or not mr.patcher or not mr.ud_topointer then
-		ModLog("[" .. name .. "] memreader Plus is unavailable")
+local function Initialise()
+	if cm:is_multiplayer() then
 		return
 	end
 
-	local active_pending, active_attacker, active_defender, defending_alliance
-	local setup_pending, original_type
-	local function is_active(pending)
-		return active_pending and mr.eq(pending, active_pending)
-			and mr.eq(mr.read_pointer(pending, 0xf0), active_attacker)
-			and mr.eq(mr.read_pointer(pending, 0xf8), active_defender)
+	local Mr = _G.memreader_plus
+	if not Mr or not Mr.patcher or not Mr.ud_topointer then
+		ModLog("[" .. Name .. "] memreader Plus is unavailable")
+		return
 	end
 
-	local function set_defender(setup)
-		if mr.is_null(setup) or mr.read_int32(setup, 0x04) ~= 2 then return end
+	local ActivePending, ActiveAttacker, ActiveDefender, DefendingAlliance
+	local SetupPending, OriginalType
+	local function IsActive(Pending)
+		return ActivePending and Mr.eq(Pending, ActivePending)
+			and Mr.eq(Mr.read_pointer(Pending, 0xf0), ActiveAttacker)
+			and Mr.eq(Mr.read_pointer(Pending, 0xf8), ActiveDefender)
+	end
 
-		local battle_type = mr.read_int32(setup, 0xf0)
-		if battle_type ~= land and battle_type ~= bridge and battle_type ~= unfortified then return end
-		if not in_map_pool(mr.read_string(setup, 0x18)) then return end
+	local function SetDefender(Setup)
+		if Mr.is_null(Setup) or Mr.read_int32(Setup, 0x04) ~= 2 then
+			return
+		end
 
-		local old_defender = mr.read_int32(setup, 0xf8)
-		if old_defender ~= 0 and old_defender ~= 1 then return end
-		if battle_type ~= bridge then mr.write(setup, 0xf0, mr.int32(bridge)) end
-		if old_defender ~= defending_alliance or mr.read_int32(setup, 0xfc) ~= defending_alliance then
+		local BattleType = Mr.read_int32(Setup, 0xf0)
+		if BattleType ~= Land and BattleType ~= Bridge and BattleType ~= Unfortified then
+			return
+		end
+		if not InMapPool(Mr.read_string(Setup, 0x18)) then
+			return
+		end
+
+		local OldDefender = Mr.read_int32(Setup, 0xf8)
+		if OldDefender ~= 0 and OldDefender ~= 1 then
+			return
+		end
+		if BattleType ~= Bridge then
+			Mr.write(Setup, 0xf0, Mr.int32(Bridge))
+		end
+		if OldDefender ~= DefendingAlliance or Mr.read_int32(Setup, 0xfc) ~= DefendingAlliance then
 			-- The timeout decision follows the tactical defending alliance.
-			local id = defending_alliance
-			mr.write(setup, 0xf8, string.char(id, 0, 0, 0, id, 0, 0, 0))
+			local Id = DefendingAlliance
+			Mr.write(Setup, 0xf8, string.char(Id, 0, 0, 0, Id, 0, 0, 0))
 		end
 	end
 
-	local function restore_campaign_type(pending)
-		if setup_pending and mr.eq(pending, setup_pending) then
-			mr.write(pending, 0xe0, mr.int32(original_type))
-			setup_pending, original_type = nil, nil
+	local function RestoreCampaignType(Pending)
+		if SetupPending and Mr.eq(Pending, SetupPending) then
+			Mr.write(Pending, 0xe0, Mr.int32(OriginalType))
+			SetupPending, OriginalType = nil, nil
 		end
 	end
 
 	-- Warhammer3.exe 9.0.6.0. The setup builder uses the pending type at
 	-- several stages, including map selection and deployment generation.
-	local sites = {
-		{"build_chokepoint_setup", "4C 39 A6 F0 00 00 00 0F 84 DA 13 00 00 4C 39 A6 F8 00 00 00", function(registers)
-			local pending = registers.rsi
-			if not is_active(pending) or setup_pending then return end
-			local battle_type = mr.read_int32(pending, 0xe0)
-			if battle_type == land or battle_type == unfortified then
-				setup_pending, original_type = pending, battle_type
-				mr.write(pending, 0xe0, mr.int32(bridge))
+	local Sites = {
+		{"build_chokepoint_setup", "4C 39 A6 F0 00 00 00 0F 84 DA 13 00 00 4C 39 A6 F8 00 00 00", function(Registers)
+			local Pending = Registers.rsi
+			if not IsActive(Pending) or SetupPending then
+				return
+			end
+			local BattleType = Mr.read_int32(Pending, 0xe0)
+			if BattleType == Land or BattleType == Unfortified then
+				SetupPending, OriginalType = Pending, BattleType
+				Mr.write(Pending, 0xe0, Mr.int32(Bridge))
 			end
 		end},
-		{"final_campaign_battle_setup", "48 8B 13 48 8D 8D 90 05 00 00 E8 6B 66 F9 FF 48 8B D0", function(registers)
-			restore_campaign_type(registers.rsi)
-			if is_active(registers.rsi) then
-				set_defender(mr.read_pointer(registers.rbx, 0))
+		{"final_campaign_battle_setup", "48 8B 13 48 8D 8D 90 05 00 00 E8 6B 66 F9 FF 48 8B D0", function(Registers)
+			RestoreCampaignType(Registers.rsi)
+			if IsActive(Registers.rsi) then
+				SetDefender(Mr.read_pointer(Registers.rbx, 0))
 			end
 		end},
-		{"restore_after_setup", "4C 8D 9C 24 A8 06 00 00 41 0F 28 73 E8 41 0F 28 7B D8", function(registers)
-			restore_campaign_type(registers.rsi)
+		{"restore_after_setup", "4C 8D 9C 24 A8 06 00 00 41 0F 28 73 E8 41 0F 28 7B D8", function(Registers)
+			RestoreCampaignType(Registers.rsi)
 		end},
 	}
-	for _, site in ipairs(sites) do
-		local address, count = mr.find_pattern(site[2])
-		if count ~= 1 then
-			ModLog("[" .. name .. "] unsupported executable layout at " .. site[1])
+	for _, Site in ipairs(Sites) do
+		local Address, Count = Mr.find_pattern(Site[2])
+		if Count ~= 1 then
+			ModLog("[" .. Name .. "] unsupported executable layout at " .. Site[1])
 			return
 		end
-		site[2] = address
+		Site[2] = Address
 	end
-	local terrain_site, terrain_matches = mr.find_pattern(
+	local TerrainSite, TerrainMatches = Mr.find_pattern(
 		"8B 86 1C 01 00 00 41 89 85 F0 00 00 00 48 8B 86 F0 00 00 00 4C 8B CE"
 	)
-	if terrain_matches ~= 1 then
-		ModLog("[" .. name .. "] unsupported deployment terrain layout")
+	if TerrainMatches ~= 1 then
+		ModLog("[" .. Name .. "] unsupported deployment terrain layout")
 		return
 	end
 
-	local patch, problem = mr.patcher(name)
-	if not patch then
-		ModLog("[" .. name .. "] " .. tostring(problem))
+	local Patch, Problem = Mr.patcher(Name)
+	if not Patch then
+		ModLog("[" .. Name .. "] " .. tostring(Problem))
 		return
 	end
-	for i, site in ipairs(sites) do
-		local installed, install_error = patch:site(site[1], site[2], site[3])
-		if not installed then
-			for j = 1, i - 1 do patch:remove(sites[j][1]) end
-			ModLog("[" .. name .. "] " .. tostring(install_error))
+	for i, Site in ipairs(Sites) do
+		local Installed, InstallError = Patch:site(Site[1], Site[2], Site[3])
+		if not Installed then
+			for j = 1, i - 1 do Patch:remove(Sites[j][1]) end
+			ModLog("[" .. Name .. "] " .. tostring(InstallError))
 			return
 		end
 	end
-	local terrain_patch, terrain_error = patch:cave("authored_deployment_sides", terrain_site, {asm = deployment_geometry})
-	if not terrain_patch then
-		for _, site in ipairs(sites) do patch:remove(site[1]) end
-		ModLog("[" .. name .. "] " .. tostring(terrain_error))
+	local TerrainPatch, TerrainError = Patch:cave("authored_deployment_sides", TerrainSite, {asm = DeploymentGeometry})
+	if not TerrainPatch then
+		for _, Site in ipairs(Sites) do Patch:remove(Site[1]) end
+		ModLog("[" .. Name .. "] " .. tostring(TerrainError))
 		return
 	end
 
-	local function clear()
-		active_pending, active_attacker, active_defender, defending_alliance = nil, nil, nil, nil
+	local function Clear()
+		ActivePending, ActiveAttacker, ActiveDefender, DefendingAlliance = nil, nil, nil, nil
 	end
 
-	local function prepare_battle()
-		local battle = cm:model():pending_battle()
-		if battle:is_null_interface() or not battle:is_active()
-			or not eligible_types[battle:battle_type()] or battle:set_piece_battle_key() ~= "" then
-			clear()
+	local function PrepareBattle()
+		local Battle = cm:model():pending_battle()
+		if Battle:is_null_interface() or not Battle:is_active()
+			or not EligibleTypes[Battle:battle_type()] or Battle:set_piece_battle_key() ~= "" then
+			Clear()
 			return
 		end
-		local pending = mr.read_pointer(mr.ud_topointer(battle), 0x10)
-		if mr.is_null(pending) then
-			clear()
+		local Pending = Mr.read_pointer(Mr.ud_topointer(Battle), 0x10)
+		if Mr.is_null(Pending) then
+			Clear()
 			return
 		end
-		local pending_type = mr.read_int32(pending, 0xe0)
-		if pending_type ~= land and pending_type ~= bridge and pending_type ~= unfortified then
-			clear()
+		local PendingType = Mr.read_int32(Pending, 0xe0)
+		if PendingType ~= Land and PendingType ~= Bridge and PendingType ~= Unfortified then
+			Clear()
 			return
 		end
 
-		local faction = cm:get_local_faction_name(true)
-		local local_alliance
-		if cm:pending_battle_cache_faction_is_attacker(faction) then
-			local_alliance = 0
-		elseif cm:pending_battle_cache_faction_is_defender(faction) then
-			local_alliance = 1
+		local Faction = cm:get_local_faction_name(true)
+		local LocalAlliance
+		if cm:pending_battle_cache_faction_is_attacker(Faction) then
+			LocalAlliance = 0
+		elseif cm:pending_battle_cache_faction_is_defender(Faction) then
+			LocalAlliance = 1
 		else
-			clear()
+			Clear()
 			return
 		end
 
-		local already_prepared = is_active(pending) and defending_alliance == local_alliance
-		active_pending, defending_alliance = pending, local_alliance
-		active_attacker = mr.read_pointer(pending, 0xf0)
-		active_defender = mr.read_pointer(pending, 0xf8)
-		set_defender(mr.read_pointer(pending, 0x100))
+		local AlreadyPrepared = IsActive(Pending) and DefendingAlliance == LocalAlliance
+		ActivePending, DefendingAlliance = Pending, LocalAlliance
+		ActiveAttacker = Mr.read_pointer(Pending, 0xf0)
+		ActiveDefender = Mr.read_pointer(Pending, 0xf8)
+		SetDefender(Mr.read_pointer(Pending, 0x100))
 		-- The refresh can emit ScriptEventPendingBattle again for the same
 		-- pending record. Its native rebuild already sees the active alliance.
-		if not already_prepared then cm.game_interface:update_pending_battle() end
+		if not AlreadyPrepared then
+			cm.game_interface:update_pending_battle()
+		end
 	end
 
-	core:add_listener(name .. "_pending", "ScriptEventPendingBattle", true, function()
-		local ok, error_message = pcall(prepare_battle)
-		if not ok then
-			clear()
-			ModLog("[" .. name .. "] could not prepare battle: " .. tostring(error_message))
+	core:add_listener(Name .. "_pending", "ScriptEventPendingBattle", true, function()
+		local Ok, ErrorMessage = pcall(PrepareBattle)
+		if not Ok then
+			Clear()
+			ModLog("[" .. Name .. "] could not prepare battle: " .. tostring(ErrorMessage))
 		end
 	end, true)
-	core:add_listener(name .. "_approach", "BattleApproach", true, clear, true)
-	core:add_listener(name .. "_completed", "BattleCompleted", true, clear, true)
+	core:add_listener(Name .. "_approach", "BattleApproach", true, Clear, true)
+	core:add_listener(Name .. "_completed", "BattleCompleted", true, Clear, true)
 end
 
-cm:add_first_tick_callback(initialise)
+cm:add_first_tick_callback(Initialise)

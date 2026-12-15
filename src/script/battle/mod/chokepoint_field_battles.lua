@@ -1,123 +1,143 @@
-local name = "chokepoint_field_battles"
-local in_map_pool = require("script/chokepoint_field_battles/map_locations")
+local Name = "chokepoint_field_battles"
+local InMapPool = require("script/chokepoint_field_battles/map_locations")
 
-local function is_pool_battle()
-	local mr = _G.memreader_plus
-	if not mr then return false end
+local function IsPoolBattle()
+	local Mr = _G.memreader_plus
+	if not Mr then
+		return false
+	end
 
 	-- battle:battle_type() reads the active battle setup through this accessor.
 	-- Resolve the same setup to check the selected terrain asset.
-	local accessor, count = mr.find_pattern(
+	local Accessor, Count = Mr.find_pattern(
 		"48 8B 0D AB 66 5B 01 48 8B F8 48 8B 91 68 04 00 00 48 8B 8A 40 04 00 00 48 8B 91 A8 00 00 00 8B 9A F0 00 00 00"
 	)
-	if count ~= 1 then return false end
-	local global = mr.add(mr.add(accessor, 7), mr.read_int32(accessor, 3, true))
-	local game = mr.read_pointer(global, 0)
-	local battle = mr.read_pointer(game, 0x468)
-	local model = mr.read_pointer(battle, 0x440)
-	local setup = mr.read_pointer(model, 0xa8)
-	return in_map_pool(mr.read_string(setup, 0x18))
+	if Count ~= 1 then
+		return false
+	end
+	local Global = Mr.add(Mr.add(Accessor, 7), Mr.read_int32(Accessor, 3, true))
+	local Game = Mr.read_pointer(Global, 0)
+	local Battle = Mr.read_pointer(Game, 0x468)
+	local Model = Mr.read_pointer(Battle, 0x440)
+	local Setup = Mr.read_pointer(Model, 0xa8)
+	return InMapPool(Mr.read_string(Setup, 0x18))
 end
 
-local function deployment_centroid(armies)
-	local x, z, count = 0, 0, 0
-	for i = 1, armies:count() do
-		local army = armies:item(i)
-		if not army:is_reinforcement_army() then
-			local units = army:units()
-			for j = 1, units:count() do
-				local unit = units:item(j)
-				if unit:is_deployed() then
-					local position = unit:position()
-					x, z = x + position:get_x(), z + position:get_z()
-					count = count + 1
+local function DeploymentCentroid(Armies)
+	local x, z, Count = 0, 0, 0
+	for i = 1, Armies:count() do
+		local Army = Armies:item(i)
+		if not Army:is_reinforcement_army() then
+			local Units = Army:units()
+			for j = 1, Units:count() do
+				local Unit = Units:item(j)
+				if Unit:is_deployed() then
+					local Position = Unit:position()
+					x, z = x + Position:get_x(), z + Position:get_z()
+					Count = Count + 1
 				end
 			end
 		end
 	end
-	if count > 0 then return {x = x / count, z = z / count} end
-end
-
-local function authored_lines(reinforcements, attacking)
-	local lines = {}
-	local count = attacking and reinforcements:attacker_reinforcement_lines_count()
-		or reinforcements:defender_reinforcement_lines_count()
-	for i = 1, count do
-		local line = attacking and reinforcements:attacker_reinforcement_line(i)
-			or reinforcements:defender_reinforcement_line(i)
-		local key = line:script_id()
-		if key and key ~= "" then lines[key] = true end
+	if Count > 0 then
+		return {x = x / Count, z = z / Count}
 	end
-	return lines
 end
 
-local function choose_spawn_zone(reinforcements, side, opposite, used_zones)
-	local own, other = side.centre, opposite.centre
-	local best_zone, best_rank, best_distance
-	for i = 1, reinforcements:spawn_zone_count() do
-		local zone = reinforcements:spawn_zone(i)
-		if zone:can_be_used_by_alliance(side.alliance) then
-			local key = zone:has_reinforcement_line() and zone:reinforcement_line():script_id()
-			local authored = key and side.lines[key] and not opposite.lines[key]
-			local dedicated = not zone:can_be_used_by_alliance(opposite.alliance)
-			local same_side, distance = authored or dedicated, 0
-			if own and other then
-				local point = zone:position()
-				local x, z = point:get_x(), point:get_z()
-				distance = (x - own.x)^2 + (z - own.z)^2
-				local opposite_distance = (x - other.x)^2 + (z - other.z)^2
-				same_side = distance < opposite_distance
+local function AuthoredLines(Reinforcements, Attacking)
+	local Lines = {}
+	local Count = Attacking and Reinforcements:attacker_reinforcement_lines_count()
+		or Reinforcements:defender_reinforcement_lines_count()
+	for i = 1, Count do
+		local Line = Attacking and Reinforcements:attacker_reinforcement_line(i)
+			or Reinforcements:defender_reinforcement_line(i)
+		local Key = Line:script_id()
+		if Key and Key ~= "" then
+			Lines[Key] = true
+		end
+	end
+	return Lines
+end
+
+local function ChooseSpawnZone(Reinforcements, Side, Opposite, UsedZones)
+	local Own, Other = Side.centre, Opposite.centre
+	local BestZone, BestRank, BestDistance
+	for i = 1, Reinforcements:spawn_zone_count() do
+		local Zone = Reinforcements:spawn_zone(i)
+		if Zone:can_be_used_by_alliance(Side.alliance) then
+			local Key = Zone:has_reinforcement_line() and Zone:reinforcement_line():script_id()
+			local Authored = Key and Side.lines[Key] and not Opposite.lines[Key]
+			local Dedicated = not Zone:can_be_used_by_alliance(Opposite.alliance)
+			local SameSide, Distance = Authored or Dedicated, 0
+			if Own and Other then
+				local Point = Zone:position()
+				local x, z = Point:get_x(), Point:get_z()
+				Distance = (x - Own.x)^2 + (z - Own.z)^2
+				local OppositeDistance = (x - Other.x)^2 + (z - Other.z)^2
+				SameSide = Distance < OppositeDistance
 			end
-			if same_side then
-				local rank = (authored or dedicated) and 2 or 1
+			if SameSide then
+				local Rank = (Authored or Dedicated) and 2 or 1
 				-- Give simultaneous arrivals room before reusing an entrance.
-				if not used_zones[zone:unique_id()] then rank = rank + 2 end
-				if not best_rank or rank > best_rank or rank == best_rank and distance < best_distance then
-					best_zone, best_rank, best_distance = zone, rank, distance
+				if not UsedZones[Zone:unique_id()] then
+					Rank = Rank + 2
+				end
+				if not BestRank or Rank > BestRank or Rank == BestRank and Distance < BestDistance then
+					BestZone, BestRank, BestDistance = Zone, Rank, Distance
 				end
 			end
 		end
 	end
-	return best_zone
+	return BestZone
 end
 
-local function set_initial_reinforcements()
-	if not bm:is_from_campaign() or bm:is_multiplayer() or bm:is_quest_battle() then return end
-	if bm:battle_type() ~= "land_bridge" or not is_pool_battle() then return end
+local function SetInitialReinforcements()
+	if not bm:is_from_campaign() or bm:is_multiplayer() or bm:is_quest_battle() then
+		return
+	end
+	if bm:battle_type() ~= "land_bridge" or not IsPoolBattle() then
+		return
+	end
 
-	local reinforcements = bm:reinforcements()
-	local count = reinforcements:reinforcement_army_count()
-	if count == 0 then return end
+	local Reinforcements = bm:reinforcements()
+	local Count = Reinforcements:reinforcement_army_count()
+	if Count == 0 then
+		return
+	end
 
-	local alliances = bm:alliances()
-	if alliances:count() ~= 2 then return end
-	local sides = {}
+	local Alliances = bm:alliances()
+	if Alliances:count() ~= 2 then
+		return
+	end
+	local Sides = {}
 	for i = 1, 2 do
-		local alliance = alliances:item(i)
-		local armies = alliance:armies()
-		sides[i] = {
-			alliance = alliance,
-			centre = deployment_centroid(armies),
-			lines = authored_lines(reinforcements, alliance:is_attacker())
+		local Alliance = Alliances:item(i)
+		local Armies = Alliance:armies()
+		Sides[i] = {
+			alliance = Alliance,
+			centre = DeploymentCentroid(Armies),
+			lines = AuthoredLines(Reinforcements, Alliance:is_attacker())
 		}
 	end
 
-	local used_zones = {}
-	for i = 1, count do
-		local reinforcement = reinforcements:reinforcement_army(i)
-		local units = reinforcement:army():units()
-		local side = units:count() > 0 and units:item(1):alliance_index()
-		local zone = sides[side] and choose_spawn_zone(reinforcements, sides[side], sides[3 - side], used_zones)
-		if zone then
-			used_zones[zone:unique_id()] = true
-			reinforcement:assign_spawn_zone(zone)
+	local UsedZones = {}
+	for i = 1, Count do
+		local Reinforcement = Reinforcements:reinforcement_army(i)
+		local Units = Reinforcement:army():units()
+		local Side = Units:count() > 0 and Units:item(1):alliance_index()
+		local Zone = Sides[Side] and ChooseSpawnZone(Reinforcements, Sides[Side], Sides[3 - Side], UsedZones)
+		if Zone then
+			UsedZones[Zone:unique_id()] = true
+			Reinforcement:assign_spawn_zone(Zone)
 		else
-			ModLog("[" .. name .. "] no eligible initial spawn zone for reinforcement " .. tostring(i))
+			ModLog("[" .. Name .. "] no eligible initial spawn zone for reinforcement " .. tostring(i))
 		end
 	end
 end
 
 bm:register_phase_change_callback("Deployment", function()
-	local ok, problem = pcall(set_initial_reinforcements)
-	if not ok then ModLog("[" .. name .. "] could not assign reinforcements: " .. tostring(problem)) end
+	local Ok, Problem = pcall(SetInitialReinforcements)
+	if not Ok then
+		ModLog("[" .. Name .. "] could not assign reinforcements: " .. tostring(Problem))
+	end
 end)

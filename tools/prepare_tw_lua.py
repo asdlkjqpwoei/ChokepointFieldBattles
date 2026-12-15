@@ -57,16 +57,18 @@ def main():
 
         paths = [find_dependency(game, item) for item in manifest.get("debug_dependencies", [])]
         paths.append(pack)
-        lines = []
-        for path in paths:
-            name = path.as_posix()
-            if any(char in name for char in '"\r\n'):
-                raise ValueError(f"Cannot use this path in a Warhammer mod list: {name!r}")
-            lines.append(f'mod "{name}";\r\n')
+        folders = dict.fromkeys(path.parent.as_posix() for path in paths)
+        names = [path.name for path in paths]
+        for value in (*folders, *names):
+            if any(char in value for char in '"\r\n'):
+                raise ValueError(f"Cannot use this path in a Warhammer mod list: {value!r}")
+
+        lines = [f'add_working_directory "{folder}";\r\n' for folder in folders]
+        lines.extend(f'mod "{name}";\r\n' for name in names)
 
         output = game / list_name
         write_output(output, "".join(lines).encode("utf-8"))
-        print(f"Prepared {output} ({len(lines)} packs)")
+        print(f"Prepared {output} ({len(paths)} packs)")
     except (OSError, ValueError, KeyError) as exc:
         print(f"TW Lua debug preparation failed: {exc}", file=sys.stderr)
         return 1
